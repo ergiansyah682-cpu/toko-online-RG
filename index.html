@@ -1,0 +1,84 @@
+<!-- ===================== --><!-- FILE: index.html (Halaman 1 - Produk) --><!-- ===================== --><!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Toko Online - Produk</title>
+</head>
+<body>
+  <h1>Daftar Produk</h1>
+  <ul>
+    <li>
+      Sepatu
+      <button onclick="addToCart('Sepatu')">Tambah ke Keranjang</button>
+    </li>
+    <li>
+      Tas
+      <button onclick="addToCart('Tas')">Tambah ke Keranjang</button>
+    </li>
+    <li>
+      Jam Tangan
+      <button onclick="addToCart('Jam Tangan')">Tambah ke Keranjang</button>
+    </li>
+  </ul><a href="cart.html">Lihat Keranjang (Kuning)</a>
+
+  <script>
+    function addToCart(item) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push(item);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(item + ' ditambahkan ke keranjang');
+    }
+  </script></body>
+</html><!-- ===================== --><!-- FILE: cart.html (Halaman 2 - Keranjang Kuning) --><!-- ===================== --><!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Keranjang</title>
+</head>
+<body style="background-color: yellow;">
+  <h1>Keranjang Kuning</h1>
+  <ul id="cartList"></ul><a href="checkout.html">Lanjut ke Checkout</a>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let list = document.getElementById('cartList');
+
+    cart.forEach(item => {
+      let li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    });
+  </script></body>
+</html><!-- ===================== --><!-- FILE: checkout.html (Halaman 3 - Data Pemesan) --><!-- ===================== --><!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+</head>
+<body>
+  <h1>Checkout</h1>  <h2>Isi Data Pemesan</h2>
+  <form onsubmit="submitOrder(event)">
+    <label>Nama:</label><br>
+    <input type="text" id="nama" required><br><br><label>Alamat:</label><br>
+<textarea id="alamat" required></textarea><br><br>
+
+<button type="submit">Pesan</button>
+
+  </form>  <h2>Ringkasan Pesanan</h2>
+  <ul id="orderList"></ul>  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let list = document.getElementById('orderList');
+
+    cart.forEach(item => {
+      let li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    });
+
+    function submitOrder(e) {
+      e.preventDefault();
+      let nama = document.getElementById('nama').value;
+      let alamat = document.getElementById('alamat').value;
+
+      alert('Pesanan berhasil!\nNama: ' + nama + '\nAlamat: ' + alamat);
+      localStorage.removeItem('cart');
+    }
+  </script></body>
+</html>
